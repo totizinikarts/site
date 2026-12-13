@@ -238,7 +238,7 @@ footer{background:#1c1919;color:#fff}
  <div class="wrap">
   <div>
    <h2>Trayectoria</h2>
-   <p>Soy licenciado en comunicaciones y en cine, titulado en Pensacola Christian College y en Miami International University, en Florida. En más de 30 años de producción audiovisual he trabajado en televisión, comerciales, documentales, largometrajes y cortometrajes. Desde 2006 produzco de forma independiente, y en Zinikarts junto producción, sonido y estrategia de comunicación.</p>
+   <p>Soy dos veces licenciado: en comunicaciones, por Pensacola Christian College, y en cine, por Miami International University, en Florida. En más de 30 años de producción audiovisual he trabajado en televisión, radio, comerciales, documentales, largometrajes y cortometrajes. Soy uno de los creadores de <em>La Hora del Té</em>, hice Motagua TV en sus primeros años y produje <em>Café Caliente</em> para Canal 9 (VTV). Desde 2006 produzco de forma independiente, y en Zinikarts junto producción, sonido y estrategia de comunicación.</p>
    <h3 style="font-size:26px;margin-top:24px">He trabajado con</h3>
    <div class="cl" id="cl"></div>
   </div>
@@ -339,14 +339,16 @@ footer{background:#1c1919;color:#fff}
  document.getElementById('gal').innerHTML = gal.map(([f, c]) => `<figure><img src="img/${f}.jpg" alt="${c}" loading="lazy"><figcaption>${c}</figcaption></figure>`).join('');
 
  const steps = [
-  ['Formación', 'Licenciatura en comunicaciones (Pensacola Christian College) y licenciatura en cine (Miami International University), Florida.'],
-  ['Televisión', 'Producción en Vida Abundante y programas como La Hora del Té.'],
+  ['Formación', 'Dos veces licenciado: comunicaciones (Pensacola Christian College) y cine (Miami International University), Florida.'],
+  ['Televisión', 'Uno de los creadores de La Hora del Té. Motagua TV en sus primeros años. Productor de Café Caliente para Canal 9 (VTV). Telecentro y Vida Abundante.'],
+  ['Radio', 'Producción de programas de radio.'],
+  ['Marcas', 'Comerciales y patrocinios con Coca-Cola, Pepsi, Loto y AARP, entre otros.'],
   ['Desde 2006', 'Independiente: comerciales, documentales, musicales, largometrajes y cortometrajes.'],
   ['Cine', 'Dirige, actúa, edita y produce La Limpia, la chancha y la Santa María con Zinikarts.'],
   ['Hoy', 'Más de 30 años de oficio. Dos cortos en postproducción y varios largometrajes y documentales en camino.']
  ];
  document.getElementById('steps').innerHTML = steps.map(([b, p]) => `<div><b>${b}</b><span>${p}</span></div>`).join('');
- document.getElementById('cl').innerHTML = ['CENET', 'DICOSA', 'Teknologi Group', 'Vida Abundante'].map(c => `<span>${c}</span>`).join('');
+ document.getElementById('cl').innerHTML = ['Canal 9 (VTV)', 'Telecentro', 'Motagua TV', 'La Hora del Té', 'Coca-Cola', 'Pepsi', 'Loto', 'AARP', 'XIMER (EE. UU.)', 'Vida Abundante', 'CENET', 'DICOSA', 'Teknologi Group'].map(c => `<span>${c}</span>`).join('');
 
  document.querySelectorAll('form.nf').forEach(form => form.addEventListener('submit', async e => {
   e.preventDefault();
