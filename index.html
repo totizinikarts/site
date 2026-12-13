@@ -347,7 +347,8 @@ footer{background:#1c1919;color:#fff}
  const EDICIONES = [
   ['L06aG2sw4cs', 'Negrita Linda', 'Los Bohemios Nono y Yambé', 'Editor', '761 mil+ vistas'],
   ['qV3P6LsbEJs', 'La Cumbia de la Limpia', 'Los Bohemios, Los Ajenos y Mr. Fer', 'Editor · coproducción Zinikarts', '348 mil+ vistas'],
-  ['CWwMZGWROcg', 'Me Elevas', 'Los Roque ft. Randy', 'Director y editor', '102 mil+ vistas']
+  ['CWwMZGWROcg', 'Me Elevas', 'Los Roque ft. Randy', 'Director y editor', '102 mil+ vistas'],
+  ['ZpZtUyxarWc', 'Papa Dios (Remix)', 'Sujeto Oro 24 ft. Jowell & Randy, Ñejo y Dálmata', 'Editor', '37 mil+ vistas']
  ];
  const edg = document.getElementById('edg');
  edg.innerHTML = EDICIONES.map(([id, t, a, c, v]) => `<figure><div class="ev"><button type="button" data-id="${id}" aria-label="Reproducir: ${t}"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy"><span>▶</span></button></div><figcaption><b>${t}</b>${a} · ${c} · ${v}</figcaption></figure>`).join('');
