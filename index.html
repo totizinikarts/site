@@ -112,12 +112,22 @@ textarea{min-height:120px}
 form button{font:800 17px Archivo,sans-serif;min-height:48px;border-radius:999px;border:0;background:var(--sun);color:#10142a;cursor:pointer}
 @media(max-width:860px){.ct .wrap{grid-template-columns:1fr}}
 footer{background:#10142a;color:#fff}
+.sub{background:var(--sun);color:#10142a}
+.sub .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.sub form{grid-template-columns:minmax(0,1fr) auto;align-items:end}
+.sub input{border-color:#10142a}
+.sub form button{background:var(--pink);color:#fff;padding:0 24px}
+.sub ul{margin:.6em 0 0;padding-left:1.2em}
+.msg{grid-column:1/-1;font-weight:800;margin:0;min-height:1.5em}
+.hp{position:absolute;left:-9999px}
+@media(max-width:860px){.sub .wrap{grid-template-columns:1fr}}
+@media(max-width:480px){.sub form{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 
 <div class="top">
-<nav class="wrap"><a class="h" href="#">@totizinikarts</a><div><a href="#nuevo">Lo nuevo</a><a href="#zinikarts">Zinikarts</a><a href="#trayectoria">Trayectoria</a><a href="#contacto">Contacto</a></div></nav>
+<nav class="wrap"><a class="h" href="#">@totizinikarts</a><div><a href="#nuevo">Lo nuevo</a><a href="#zinikarts">Zinikarts</a><a href="#trayectoria">Trayectoria</a><a href="#suscribite">Suscribite</a><a href="#contacto">Contacto</a></div></nav>
 <header class="band" style="padding-top:12px">
  <div class="wrap hero">
   <div>
@@ -198,6 +208,23 @@ footer{background:#10142a;color:#fff}
  </div>
 </section>
 
+<section class="band sub" id="suscribite">
+ <div class="wrap">
+  <div>
+   <h2>Suscribite</h2>
+   <p style="margin:0;max-width:52ch">Te escribo cuando hay algo que vale la pena, sin llenarte el correo:</p>
+   <ul><li>estrenos y funciones privadas antes que en redes,</li><li>avances de <em>Un Mariguano</em>,</li><li>notas del oficio: cine independiente hecho en Honduras.</li></ul>
+  </div>
+  <form name="suscripcion" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="nf">
+   <input type="hidden" name="form-name" value="suscripcion">
+   <p class="hp"><label>No llenar: <input name="bot-field"></label></p>
+   <div><label for="se">Tu correo</label><input id="se" type="email" name="email" required autocomplete="email" placeholder="nombre@correo.com"></div>
+   <button type="submit">Suscribirme</button>
+   <p class="msg" aria-live="polite"></p>
+  </form>
+ </div>
+</section>
+
 <section class="band ct" id="contacto">
  <div class="wrap">
   <div>
@@ -206,11 +233,15 @@ footer{background:#10142a;color:#fff}
    <p style="font-size:20px;font-weight:800"><a href="mailto:toti13@gmail.com">toti13@gmail.com</a></p>
    <p>Tegucigalpa, Honduras. Trabajo en todo el país y a distancia.</p>
   </div>
-  <form id="f">
-   <div><label for="n">Nombre</label><input id="n" required autocomplete="name"></div>
-   <div><label for="t">Tipo de proyecto</label><select id="t"><option>Comercial</option><option>Video institucional</option><option>Documental</option><option>Podcast o sonido</option><option>Estrategia y consultoría</option><option>Colaboración</option><option>Otro</option></select></div>
-   <div><label for="m">Contame en dos líneas</label><textarea id="m" required></textarea></div>
-   <button type="submit">Enviar por correo</button>
+  <form id="f" name="contacto" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="nf">
+   <input type="hidden" name="form-name" value="contacto">
+   <p class="hp"><label>No llenar: <input name="bot-field"></label></p>
+   <div><label for="n">Nombre</label><input id="n" name="nombre" required autocomplete="name"></div>
+   <div><label for="ce">Tu correo</label><input id="ce" type="email" name="email" required autocomplete="email"></div>
+   <div><label for="t">Tipo de proyecto</label><select id="t" name="tipo"><option>Comercial</option><option>Video institucional</option><option>Documental</option><option>Podcast o sonido</option><option>Estrategia y consultoría</option><option>Colaboración</option><option>Fondos, festivales o prensa</option><option>Otro</option></select></div>
+   <div><label for="m">Contame en dos líneas</label><textarea id="m" name="mensaje" required></textarea></div>
+   <button type="submit">Enviar</button>
+   <p class="msg" aria-live="polite"></p>
   </form>
  </div>
 </section>
@@ -277,11 +308,20 @@ footer{background:#10142a;color:#fff}
  document.getElementById('steps').innerHTML = steps.map(([b, p]) => `<div><b>${b}</b><span>${p}</span></div>`).join('');
  document.getElementById('cl').innerHTML = ['CENET', 'DICOSA', 'Teknologi Group', 'Vida Abundante'].map(c => `<span>${c}</span>`).join('');
 
- document.getElementById('f').addEventListener('submit', e => {
+ document.querySelectorAll('form.nf').forEach(form => form.addEventListener('submit', async e => {
   e.preventDefault();
-  const n = document.getElementById('n').value.trim(), t = document.getElementById('t').value, m = document.getElementById('m').value.trim();
-  location.href = `mailto:toti13@gmail.com?subject=${encodeURIComponent('Proyecto: ' + t + ' (de ' + n + ')')}&body=${encodeURIComponent('Hola Toti, soy ' + n + '. Me interesa: ' + t + '.\n\n' + m)}`;
- });
+  const msg = form.querySelector('.msg'), btn = form.querySelector('button');
+  btn.disabled = true; msg.textContent = 'Enviando…';
+  try {
+   const r = await fetch('/', {method: 'POST', headers: {'Content-Type': 'application/x-www-form-urlencoded'}, body: new URLSearchParams(new FormData(form)).toString()});
+   if (!r.ok) throw new Error(r.status);
+   form.reset();
+   msg.textContent = form.name === 'suscripcion' ? '¡Listo! Ya estás en la lista.' : '¡Gracias! Te respondo pronto.';
+  } catch (_) {
+   msg.innerHTML = 'No se pudo enviar. Escribime a <a href="mailto:toti13@gmail.com">toti13@gmail.com</a>.';
+  }
+  btn.disabled = false;
+ }));
 }
 </script>
 </body>
