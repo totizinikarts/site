@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#ffffff;--ink:#10142a;--cob:#1f4fd8;--pink:#e8186d;--sun:#ffd21f;--mute:#eef2ff}
+:root{--bg:#ffffff;--ink:#1c1919;--cob:#2a2a2d;--pink:#d7263d;--sun:#3fc1cb;--mute:#ececec}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
@@ -29,7 +29,7 @@ img{max-width:100%;height:auto;display:block}
 .wrap{max-width:1200px;margin:0 auto}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:12px 22px;border-radius:999px;font-weight:800;text-decoration:none;border:3px solid currentColor;cursor:pointer;background:none;font-size:16px;font-family:inherit;color:inherit}
 .btn.p{background:var(--pink);border-color:var(--pink);color:#fff}
-.btn.s{background:var(--sun);border-color:var(--sun);color:#10142a}
+.btn.s{background:var(--sun);border-color:var(--sun);color:#1c1919}
 .btn svg{width:20px;height:20px;fill:currentColor;flex:none}
 :focus-visible{outline:3px solid var(--sun);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
@@ -57,7 +57,7 @@ nav div a{text-decoration:none}
 
 /* lo nuevo */
 .new .grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:22px;margin-top:22px}
-.player{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#10142a}
+.player{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#1c1919}
 .player button{all:unset;cursor:pointer;position:absolute;inset:0;display:grid;place-items:center}
 .player button img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.75}
 .player button span{position:relative;background:var(--pink);color:#fff;font-weight:800;padding:14px 24px;border-radius:999px}
@@ -79,14 +79,14 @@ nav div a{text-decoration:none}
 @media(max-width:700px){.quince .wrap{grid-template-columns:1fr}}
 
 /* zinikarts */
-.zk{background:#10142a;color:#fff}
+.zk{background:#1c1919;color:#fff}
 .zk .head{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
-.zk .head img{width:88px;height:auto}
+.zk .head img{width:96px;height:auto;background:#fff;border-radius:16px;padding:8px}
 .svc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:26px}
 .svc div{border:2px solid rgba(255,255,255,.25);border-radius:18px;padding:20px}
 .svc h3{font-size:26px;color:var(--sun)}
 .svc p{margin:0}
-.film{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center;background:var(--sun);color:#10142a;border-radius:22px;padding:clamp(20px,4vw,36px);margin-top:26px}
+.film{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center;background:var(--sun);color:#1c1919;border-radius:22px;padding:clamp(20px,4vw,36px);margin-top:26px}
 .film h3{font-size:clamp(28px,4vw,42px)}
 .film p{margin:0;max-width:60ch}
 @media(max-width:980px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -107,7 +107,7 @@ nav div a{text-decoration:none}
 .col li{background:var(--mute);border-radius:16px;padding:16px 18px}
 .col li b{display:block;font-size:18px}
 .col li span{font-size:15px}
-.col li i.tag{font-style:normal;display:inline-block;font-size:12px;font-weight:800;background:var(--sun);color:#10142a;border-radius:999px;padding:1px 9px;margin-top:6px}
+.col li i.tag{font-style:normal;display:inline-block;font-size:12px;font-weight:800;background:var(--sun);color:#1c1919;border-radius:999px;padding:1px 9px;margin-top:6px}
 @media(max-width:900px){.slate{grid-template-columns:1fr}}
 
 /* trayectoria */
@@ -123,15 +123,15 @@ nav div a{text-decoration:none}
 .ct .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
 form{display:grid;gap:12px}
 label{font-weight:800;font-size:15px}
-input,select,textarea{width:100%;font:16px Archivo,sans-serif;padding:12px 14px;border-radius:12px;border:2px solid #fff;background:#fff;color:#10142a;min-height:48px}
+input,select,textarea{width:100%;font:16px Archivo,sans-serif;padding:12px 14px;border-radius:12px;border:2px solid #fff;background:#fff;color:#1c1919;min-height:48px}
 textarea{min-height:120px}
-form button{font:800 17px Archivo,sans-serif;min-height:48px;border-radius:999px;border:0;background:var(--sun);color:#10142a;cursor:pointer}
+form button{font:800 17px Archivo,sans-serif;min-height:48px;border-radius:999px;border:0;background:var(--sun);color:#1c1919;cursor:pointer}
 @media(max-width:860px){.ct .wrap{grid-template-columns:1fr}}
-footer{background:#10142a;color:#fff}
-.sub{background:var(--sun);color:#10142a}
+footer{background:#1c1919;color:#fff}
+.sub{background:var(--sun);color:#1c1919}
 .sub .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
 .sub form{grid-template-columns:minmax(0,1fr) auto;align-items:end}
-.sub input{border-color:#10142a}
+.sub input{border-color:#1c1919}
 .sub form button{background:var(--pink);color:#fff;padding:0 24px}
 .sub ul{margin:.6em 0 0;padding-left:1.2em}
 .msg{grid-column:1/-1;font-weight:800;margin:0;min-height:1.5em}
@@ -204,7 +204,7 @@ footer{background:#10142a;color:#fff}
  </div>
 </section>
 
-<section class="band" id="proyectos" style="padding-top:0">
+<section class="band" id="proyectos">
  <div class="wrap">
   <h2>Proyectos</h2>
   <p style="max-width:62ch;margin:0">Lo que estoy filmando, terminando y preparando. Si te interesa coproducir, apoyar o programar alguno, <a href="#contacto">escribime</a>.</p>
