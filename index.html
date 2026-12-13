@@ -7,7 +7,7 @@
 <meta name="description" content="Leonardo «Toti» González: cineasta, editor, sonidista y consultor de medios en Honduras. Videos nuevos cada 15 días, proyectos y contacto para trabajos.">
 <meta property="og:title" content="Toti González · @totizinikarts">
 <meta property="og:description" content="Cine, sonido y contenido hecho en Honduras.">
-<meta property="og:image" content="img/set-gallera.jpg">
+<meta property="og:image" content="img/toti.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -121,14 +121,14 @@ footer{background:#10142a;color:#fff}
 <header class="band" style="padding-top:12px">
  <div class="wrap hero">
   <div>
-   <div class="who"><img src="https://yt3.ggpht.com/_rlict60F8E2HLQnVrEI2FFz_E7249UhdTZU9q3Ear58o1JYjtWGQmgg8x-KUiXMo6abbvsR5ls=s240-c-k-c0x00ffffff-no-rj" alt="Toti González" width="72" height="72"><span>@totizinikarts</span></div>
+   <div class="who"><img src="img/toti-avatar.jpg" alt="Toti González" width="72" height="72"><span>@totizinikarts</span></div>
    <h1>Toti González<small>Cine, sonido y contenido hecho en Honduras</small></h1>
    <p>Cineasta, editor, sonidista y consultor de medios. Dirigí <em>La Limpia, la chancha y la Santa María</em>, hago comerciales, documentales y videos que hacen reír, y ayudo a marcas e instituciones a contar su historia con oficio de cine.</p>
    <div class="social" id="social"></div>
   </div>
   <figure class="photo" style="margin:0">
-   <img src="img/set-gallera.jpg" alt="El equipo filmando en el set de la gallera" width="1400" height="933">
-   <figcaption>En el set de La Limpia · 2016</figcaption>
+   <img src="img/toti.jpg" alt="Toti González en el rodaje de La Limpia, la chancha y la Santa María" width="1400" height="933">
+   <figcaption>En el rodaje de La Limpia · 2016</figcaption>
   </figure>
  </div>
 </header>
@@ -260,10 +260,10 @@ footer{background:#10142a;color:#fff}
  document.getElementById('svc').innerHTML = svc.map(([h, p]) => `<div><h3>${h}</h3><p>${p}</p></div>`).join('');
 
  const gal = [
+  ['set-gallera', 'El equipo filmando en la gallera'],
   ['tribuna', 'Entre tomas, en la tribuna'],
   ['maquillaje', 'Maquillaje y vestuario antes de rodar'],
-  ['rodaje-gallo', 'Preparando la escena con el gallo'],
-  ['continuidad', 'Continuidad: cada toma, anotada a lápiz']
+  ['rodaje-gallo', 'Preparando la escena con el gallo']
  ];
  document.getElementById('gal').innerHTML = gal.map(([f, c]) => `<figure><img src="img/${f}.jpg" alt="${c}" loading="lazy"><figcaption>${c}</figcaption></figure>`).join('');
 
