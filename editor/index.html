@@ -149,7 +149,7 @@ footer{background:var(--ink);color:#fff}
    <p>Per-video, monthly or hourly rates. English or Spanish.</p>
    <p style="font-weight:800"><a href="/">Back to my main page (Español)</a></p>
   </div>
-  <form name="editor" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="nf">
+  <form name="editor" method="POST" class="nf">
    <input type="hidden" name="form-name" value="editor">
    <p class="hp"><label>Don't fill: <input name="bot-field"></label></p>
    <div><label for="n">Name</label><input id="n" name="name" required autocomplete="name"></div>
@@ -212,8 +212,14 @@ footer{background:var(--ink);color:#fff}
   const msg = form.querySelector('.msg'), btn = form.querySelector('button');
   btn.disabled = true; msg.textContent = 'Sending…';
   try {
-   const r = await fetch('/', {method: 'POST', headers: {'Content-Type': 'application/x-www-form-urlencoded'}, body: new URLSearchParams(new FormData(form)).toString()});
-   if (!r.ok) throw new Error(r.status);
+   const fd = new FormData(form);
+   if (fd.get('bot-field')) throw new Error('bot');
+   fd.delete('bot-field'); fd.delete('form-name');
+   fd.append('_subject', 'New editing inquiry · totizinikarts.com/editor');
+   fd.append('_template', 'table'); fd.append('_captcha', 'false');
+   const r = await fetch('https://formsubmit.co/ajax/toti13@gmail.com', {method: 'POST', headers: {'Accept': 'application/json'}, body: fd});
+   const j = await r.json().catch(() => ({}));
+   if (!r.ok || String(j.success) === 'false') throw new Error(r.status);
    form.reset(); msg.textContent = 'Thanks! I will get back to you soon.';
   } catch (_) { msg.textContent = 'Could not send. Please try again in a moment.'; }
   btn.disabled = false;

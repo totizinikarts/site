@@ -324,7 +324,7 @@ footer{background:#1c1919;color:#fff}
    <p style="margin:0;max-width:52ch">Te escribo cuando hay algo que vale la pena, sin llenarte el correo:</p>
    <ul><li>estrenos y funciones privadas antes que en redes,</li><li>avances de <em>Un Mariguano</em>,</li><li>notas del oficio: cine independiente hecho en Honduras.</li></ul>
   </div>
-  <form name="suscripcion" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="nf">
+  <form name="suscripcion" method="POST" class="nf">
    <input type="hidden" name="form-name" value="suscripcion">
    <p class="hp"><label>No llenar: <input name="bot-field"></label></p>
    <div><label for="se">Tu correo</label><input id="se" type="email" name="email" required autocomplete="email" placeholder="nombre@correo.com"></div>
@@ -342,7 +342,7 @@ footer{background:#1c1919;color:#fff}
    <p style="font-size:20px;font-weight:800"><a href="mailto:toti13@gmail.com">toti13@gmail.com</a></p>
    <p>Tegucigalpa, Honduras. Trabajo en todo el país y a distancia.</p>
   </div>
-  <form id="f" name="contacto" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="nf">
+  <form id="f" name="contacto" method="POST" class="nf">
    <input type="hidden" name="form-name" value="contacto">
    <p class="hp"><label>No llenar: <input name="bot-field"></label></p>
    <div><label for="n">Nombre</label><input id="n" name="nombre" required autocomplete="name"></div>
@@ -446,8 +446,14 @@ footer{background:#1c1919;color:#fff}
   const msg = form.querySelector('.msg'), btn = form.querySelector('button');
   btn.disabled = true; msg.textContent = 'Enviando…';
   try {
-   const r = await fetch('/', {method: 'POST', headers: {'Content-Type': 'application/x-www-form-urlencoded'}, body: new URLSearchParams(new FormData(form)).toString()});
-   if (!r.ok) throw new Error(r.status);
+   const fd = new FormData(form);
+   if (fd.get('bot-field')) throw new Error('bot');
+   fd.delete('bot-field'); fd.delete('form-name');
+   fd.append('_subject', form.name === 'suscripcion' ? 'Nueva suscripción · totizinikarts.com' : 'Nuevo contacto · totizinikarts.com');
+   fd.append('_template', 'table'); fd.append('_captcha', 'false');
+   const r = await fetch('https://formsubmit.co/ajax/toti13@gmail.com', {method: 'POST', headers: {'Accept': 'application/json'}, body: fd});
+   const j = await r.json().catch(() => ({}));
+   if (!r.ok || String(j.success) === 'false') throw new Error(r.status);
    form.reset();
    msg.textContent = form.name === 'suscripcion' ? '¡Listo! Ya estás en la lista.' : '¡Gracias! Te respondo pronto.';
   } catch (_) {
