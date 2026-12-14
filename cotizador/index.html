@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Cotizador · @totizinikarts</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--cob:#2a2a2d;--ink:#1c1919;--pink:#d7263d;--sun:#3fc1cb;--mute:#ececec}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 Archivo,system-ui,sans-serif;color:var(--ink);background:var(--mute)}
+header{background:var(--ink);color:#fff;padding:22px clamp(16px,4vw,40px)}
+h1{font:400 clamp(30px,5vw,46px)/1 Anton,Impact,sans-serif;margin:0;letter-spacing:.5px}
+header p{margin:6px 0 0;color:#ccc}
+main{max-width:1180px;margin:0 auto;padding:22px clamp(16px,4vw,40px) 60px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:22px;align-items:start}
+@media(max-width:900px){main{grid-template-columns:1fr}}
+.card{background:#fff;border-radius:20px;padding:20px 22px}
+h2{font:400 26px/1.1 Anton,Impact,sans-serif;margin:0 0 12px;color:var(--pink)}
+h3{margin:18px 0 8px;font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:#555}
+label{font-weight:700;font-size:14px;display:block;margin-bottom:4px}
+input,select{width:100%;font:16px Archivo,sans-serif;padding:9px 12px;border-radius:10px;border:2px solid #d5d5d5;background:#fff;min-height:44px}
+input:focus,select:focus{outline:3px solid var(--sun);outline-offset:1px}
+.g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:560px){.g,.g3{grid-template-columns:1fr}}
+table{width:100%;border-collapse:collapse}
+td,th{padding:7px 6px;border-bottom:1px solid #e6e6e6;text-align:left;vertical-align:middle}
+th{font-size:13px;color:#666;font-weight:700}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td input[type=number]{max-width:120px;text-align:right}
+td input[type=checkbox]{width:22px;height:22px;min-height:0;accent-color:var(--pink)}
+.tot{position:sticky;top:16px}
+.big{font:400 52px/1 Anton,Impact,sans-serif;color:var(--ink);margin:4px 0 2px;font-variant-numeric:tabular-nums}
+.sub{color:#666;font-size:14px}
+.lines td{border:0;padding:4px 0}
+.reco{background:#e7f7f8;border-left:5px solid var(--sun);border-radius:12px;padding:12px 14px;margin-top:14px}
+.reco ul{margin:6px 0 0;padding-left:18px}
+.warn{background:#fdecee;border-left:5px solid var(--pink);border-radius:12px;padding:10px 14px;margin-top:12px;font-size:14px}
+textarea{width:100%;min-height:200px;font:14px/1.45 ui-monospace,Menlo,monospace;padding:12px;border-radius:12px;border:2px solid #d5d5d5;margin-top:10px}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+button{font:800 15px Archivo,sans-serif;min-height:44px;border-radius:999px;border:0;padding:0 18px;cursor:pointer;background:var(--sun);color:var(--ink)}
+button.alt{background:var(--ink);color:#fff}
+details{margin-top:14px}
+summary{cursor:pointer;font-weight:800}
+@media print{header,.noprint,details{display:none}main{display:block}.card{padding:0}}
+</style>
+</head>
+<body>
+<header>
+ <h1>Cotizador de producción</h1>
+ <p>Herramienta privada de Toti. Llega prellenado desde el briefing del correo; ajustá y copiá la cotización.</p>
+</header>
+<main>
+ <section class="card">
+  <h2>Briefing</h2>
+  <div class="g">
+   <div><label for="cli">Cliente</label><input id="cli"></div>
+   <div><label for="proj">Proyecto / tipo de video</label><input id="proj"></div>
+  </div>
+  <h3>Producción</h3>
+  <div class="g3">
+   <div><label for="need">Servicio</label><select id="need"><option>Cotizar una producción</option><option>Solo edición</option></select></div>
+   <div><label for="ubi">Ubicación</label><select id="ubi"><option>Tegucigalpa</option><option>Fuera de Tegucigalpa</option></select></div>
+   <div><label for="dias">Días de grabación</label><input id="dias" type="number" min="0.5" step="0.5" value="1"></div>
+   <div><label for="cams">Cámaras</label><input id="cams" type="number" min="1" step="1" value="1"></div>
+   <div><label for="lugar">Lugar</label><select id="lugar"><option>Interiores</option><option>Exteriores</option><option>Ambos</option></select></div>
+   <div><label for="ent">Entrevistas</label><select id="ent"><option>No</option><option>Sí, 1 persona</option><option>Sí, 2 a 3 personas</option><option>Sí, más de 3</option></select></div>
+  </div>
+  <h3>Postproducción</h3>
+  <div class="g">
+   <div><label for="min">Minutos de video final</label><input id="min" type="number" min="0.25" step="0.25" value="1"></div>
+   <div><label for="ver">Versiones extra (cortes, verticales)</label><input id="ver" type="number" min="0" step="1" value="0"></div>
+  </div>
+
+  <h3>Extras y precios (L)</h3>
+  <table>
+   <thead><tr><th></th><th>Concepto</th><th class="num">Precio</th><th>Se cobra</th></tr></thead>
+   <tbody id="ex"></tbody>
+  </table>
+
+  <details class="noprint">
+   <summary>Mis tarifas base</summary>
+   <div class="g" style="margin-top:10px">
+    <div><label for="r_teg">Día de rodaje en Tegucigalpa</label><input id="r_teg" type="number" step="500"></div>
+    <div><label for="r_out">Día de rodaje fuera de Tegucigalpa</label><input id="r_out" type="number" step="500"></div>
+    <div><label for="r_ed">Edición básica, hasta 1 minuto</label><input id="r_ed" type="number" step="500"></div>
+    <div><label for="r_edm">Edición, cada minuto adicional</label><input id="r_edm" type="number" step="500"></div>
+    <div><label for="r_ver">Cada versión extra</label><input id="r_ver" type="number" step="500"></div>
+    <div><label for="r_min">Mínimo por producción terminada</label><input id="r_min" type="number" step="500"></div>
+   </div>
+   <div class="btns"><button class="alt" id="reset" type="button">Volver a las tarifas originales</button></div>
+   <p class="sub">Los precios se guardan en este navegador.</p>
+  </details>
+ </section>
+
+ <aside class="card tot">
+  <h2>Total estimado</h2>
+  <div class="big" id="total">L 0</div>
+  <div class="sub" id="minnote"></div>
+  <table class="lines" id="lines"></table>
+  <div class="reco"><b>Recomendación de equipo</b><ul id="reco"></ul></div>
+  <div class="warn" id="warn" hidden></div>
+  <textarea id="txt" aria-label="Texto de la cotización"></textarea>
+  <div class="btns noprint">
+   <button id="copy" type="button">Copiar cotización</button>
+   <button class="alt" type="button" onclick="print()">Imprimir o PDF</button>
+  </div>
+ </aside>
+</main>
+<script>
+{
+ const DEF = {r_teg: 10000, r_out: 15000, r_ed: 3000, r_edm: 3000, r_ver: 0, r_min: 8000,
+  ex: {
+   'Sonido profesional (micrófonos)': [0, 'dia'],
+   'Iluminación especial': [0, 'dia'],
+   'Dron': [0, 'dia'],
+   'GoPro / cámara de acción': [0, 'dia'],
+   'Cámara adicional': [0, 'dia'],
+   'Textos y gráficos animados': [0, 'fijo'],
+   'Efectos especiales en edición': [0, 'fijo'],
+   'Corrección de color': [0, 'fijo'],
+   'Locución': [0, 'fijo'],
+   'Versiones verticales para redes': [0, 'fijo'],
+   'Subtítulos': [0, 'fijo']
+  }};
+ let cfg;
+ try { cfg = JSON.parse(localStorage.getItem('cotizador_cfg')) || null; } catch (_) { cfg = null; }
+ if (!cfg) cfg = JSON.parse(JSON.stringify(DEF));
+ for (const k in DEF.ex) if (!cfg.ex[k]) cfg.ex[k] = DEF.ex[k];
+ const save = () => { try { localStorage.setItem('cotizador_cfg', JSON.stringify(cfg)); } catch (_) {} };
+ const $ = id => document.getElementById(id);
+ const L = n => 'L ' + Math.round(n).toLocaleString('en-US');
+
+ ['r_teg','r_out','r_ed','r_edm','r_ver','r_min'].forEach(k => { $(k).value = cfg[k]; $(k).addEventListener('input', () => { cfg[k] = +$(k).value || 0; save(); calc(); }); });
+ $('ex').innerHTML = Object.keys(cfg.ex).map((k, i) => `<tr><td><input type="checkbox" id="x${i}" data-k="${k}" aria-label="${k}"></td><td><label for="x${i}" style="font-weight:600;margin:0">${k}</label></td><td class="num"><input type="number" step="250" min="0" data-p="${k}" value="${cfg.ex[k][0]}" aria-label="Precio ${k}"></td><td><select data-u="${k}" aria-label="Cobro ${k}"><option value="dia">por día</option><option value="fijo">fijo</option></select></td></tr>`).join('');
+ document.querySelectorAll('[data-u]').forEach(s => s.value = cfg.ex[s.dataset.u][1]);
+ document.querySelectorAll('[data-p]').forEach(i => i.addEventListener('input', () => { cfg.ex[i.dataset.p][0] = +i.value || 0; save(); calc(); }));
+ document.querySelectorAll('[data-u]').forEach(s => s.addEventListener('change', () => { cfg.ex[s.dataset.u][1] = s.value; save(); calc(); }));
+ $('reset').onclick = () => { cfg = JSON.parse(JSON.stringify(DEF)); save(); location.reload(); };
+
+ // Prellenado desde el briefing (?n=…&tipo=…&dias=…)
+ const q = new URLSearchParams(location.search);
+ const set = (id, v) => { if (v != null && v !== '') $(id).value = v; };
+ set('cli', q.get('n')); set('proj', q.get('tipo'));
+ if (q.get('need') === 'Solo edición') $('need').value = 'Solo edición';
+ if (q.get('ubicacion') === 'Fuera de Tegucigalpa') $('ubi').value = 'Fuera de Tegucigalpa';
+ if (q.get('dias') && q.get('dias') !== '?') set('dias', q.get('dias'));
+ if (q.get('lugar')) set('lugar', q.get('lugar'));
+ if (q.get('entrevistas')) set('ent', q.get('entrevistas'));
+ if (q.get('duracion')) set('min', q.get('duracion'));
+ const ent = $('ent').value;
+ if (q.get('camaras') && q.get('camaras') !== '?') set('cams', q.get('camaras'));
+ else if (/2 a 3|más de 3/.test(ent)) $('cams').value = 2;
+ const wanted = (q.get('extras') || '').split('|').filter(Boolean);
+ document.querySelectorAll('[data-k]').forEach(c => { c.checked = wanted.includes(c.dataset.k); });
+ if (+$('cams').value > 1) { const c = document.querySelector('[data-k="Cámara adicional"]'); if (c) c.checked = true; }
+
+ function calc() {
+  const edOnly = $('need').value === 'Solo edición';
+  const dias = edOnly ? 0 : Math.max(0, +$('dias').value || 0);
+  const out = $('ubi').value === 'Fuera de Tegucigalpa';
+  const cams = Math.max(1, +$('cams').value || 1);
+  const mins = Math.max(0, +$('min').value || 0);
+  const ver = Math.max(0, +$('ver').value || 0);
+  const lines = [];
+  if (dias) lines.push([`Rodaje: ${dias} día(s) ${out ? 'fuera de Tegucigalpa' : 'en Tegucigalpa'}`, dias * (out ? cfg.r_out : cfg.r_teg)]);
+  lines.push([`Edición básica (${mins} min de video final)`, cfg.r_ed + Math.max(0, Math.ceil(mins - 1)) * cfg.r_edm]);
+  if (ver) lines.push([`${ver} versión(es) extra`, ver * cfg.r_ver]);
+  const zero = [];
+  document.querySelectorAll('[data-k]:checked').forEach(c => {
+   const k = c.dataset.k, [p, u] = cfg.ex[k];
+   if (u === 'dia' && edOnly) return;
+   let units = u === 'dia' ? Math.max(dias, 0.5) : 1;
+   if (k === 'Cámara adicional') units *= Math.max(cams - 1, 1);
+   lines.push([k + (u === 'dia' ? ` (${units} × ${L(p)})` : ''), p * units]);
+   if (!p) zero.push(k);
+  });
+  let sum = lines.reduce((a, l) => a + l[1], 0);
+  const floor = !edOnly && sum < cfg.r_min;
+  const total = floor ? cfg.r_min : sum;
+  $('total').textContent = L(total);
+  $('minnote').textContent = floor ? `Subido al mínimo de ${L(cfg.r_min)} por producción terminada (suma: ${L(sum)}).` : '';
+  $('lines').innerHTML = lines.map(([t, v]) => `<tr><td>${t}</td><td class="num">${L(v)}</td></tr>`).join('');
+  const w = $('warn');
+  w.hidden = !zero.length;
+  w.textContent = zero.length ? `Sin precio todavía: ${zero.join(', ')}. Ponelo en la tabla de extras.` : '';
+
+  // Recomendación
+  const r = [], lugar = $('lugar').value, e = $('ent').value;
+  const xs = [...document.querySelectorAll('[data-k]:checked')].map(c => c.dataset.k);
+  if (edOnly) r.push('Solo edición: pedí el material, la música y los logos antes de arrancar.');
+  else {
+   if (/2 a 3|más de 3/.test(e)) r.push('Entrevista con varias personas: 2 cámaras (plano general y cerrado) y 2 micrófonos de solapa.');
+   else if (/1 persona/.test(e)) r.push('Entrevista de 1 persona: 1 cámara alcanza; 2 cámaras si querés plano y contraplano.');
+   if (e !== 'No' && !xs.some(x => /Sonido/.test(x))) r.push('Hay entrevistas pero no marcó sonido: incluí micrófonos de solapa.');
+   if (lugar !== 'Interiores' && !xs.some(x => /Sonido/.test(x))) r.push('Exteriores: viento y ruido de calle, conviene micrófono con protección o boom.');
+   if (lugar !== 'Exteriores' && !xs.some(x => /Iluminación/.test(x))) r.push('Interiores sin iluminación marcada: revisá si hay buena luz natural o sumá un kit básico.');
+   if (xs.some(x => /GoPro/.test(x)) && !/Exteriores|Ambos/.test(lugar)) r.push('GoPro en interiores: sirve para planos de apoyo, no como cámara principal.');
+   if (xs.some(x => /Dron/.test(x))) r.push('Dron: revisá permisos del lugar y el clima; es solo para exteriores.');
+   if (cams === 1 && e === 'No' && !xs.length) r.push('Proyecto sencillo: 1 cámara y una persona pueden sacarlo.');
+   if (dias >= 2 || cams >= 3) r.push('Producción grande: considerá un asistente o camarógrafo adicional.');
+  }
+  if (xs.some(x => /Efectos|gráficos/.test(x))) r.push('Edición avanzada: definí cuántas rondas de cambios incluye la cotización.');
+  if (!r.length) r.push('Sin notas especiales.');
+  $('reco').innerHTML = r.map(x => `<li>${x}</li>`).join('');
+
+  const cli = $('cli').value || 'Cliente', proj = $('proj').value || 'Video';
+  $('txt').value = `COTIZACIÓN · Toti González (@totizinikarts)\nCliente: ${cli}\nProyecto: ${proj}\n\n` +
+   lines.map(([t, v]) => `• ${t}: ${L(v)}`).join('\n') +
+   (floor ? `\n• Ajuste a tarifa mínima por producción` : '') +
+   `\n\nTOTAL: ${L(total)}\n\nIncluye producción y edición según lo descrito. Precios en lempiras.\ntoti13@gmail.com · totizinikarts.com`;
+ }
+ document.querySelectorAll('main input, main select').forEach(el => el.addEventListener('input', calc));
+ document.querySelectorAll('main select, main input[type=checkbox]').forEach(el => el.addEventListener('change', calc));
+ $('copy').onclick = async () => { try { await navigator.clipboard.writeText($('txt').value); $('copy').textContent = '¡Copiada!'; } catch (_) { $('txt').select(); } setTimeout(() => $('copy').textContent = 'Copiar cotización', 1500); };
+ calc();
+}
+</script>
+</body>
+</html>

@@ -150,6 +150,16 @@ form{display:grid;gap:12px}
 label{font-weight:800;font-size:15px}
 input,select,textarea{width:100%;font:16px Archivo,sans-serif;padding:12px 14px;border-radius:12px;border:2px solid #fff;background:#fff;color:#1c1919;min-height:48px}
 textarea{min-height:120px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media(max-width:560px){.two{grid-template-columns:1fr}}
+#brief{display:grid;gap:12px}
+#brief [hidden],#brief[hidden]{display:none!important}
+.note{margin:0;font-size:15px;color:#ddd}
+fieldset.chips{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+fieldset.chips legend{font-weight:800;font-size:15px;margin-bottom:8px;padding:0}
+fieldset.chips label{display:inline-flex;gap:8px;align-items:center;background:#ffffff1a;border:2px solid #ffffff40;border-radius:999px;padding:8px 14px;font-weight:600;cursor:pointer;min-height:44px}
+fieldset.chips label:has(input:checked){background:var(--sun);border-color:var(--sun);color:#1c1919}
+fieldset.chips input{width:auto;min-height:0;margin:0;accent-color:#1c1919}
 form button{font:800 17px Archivo,sans-serif;min-height:48px;border-radius:999px;border:0;background:var(--sun);color:#1c1919;cursor:pointer}
 @media(max-width:860px){.ct .wrap{grid-template-columns:1fr}}
 footer{background:#1c1919;color:#fff}
@@ -338,6 +348,7 @@ footer{background:#1c1919;color:#fff}
  <div class="wrap">
   <div>
    <h2>Contame tu proyecto</h2>
+   <p>Respondé el briefing y te mando una cotización con lo que tu proyecto necesita: cámaras, sonido, luz, dron y el tipo de edición.</p>
    <p>Comerciales, video institucional, documentales, podcasts, sonido, o estrategia de contenido y comunicación. También colaboraciones con otros creadores.</p>
    <p style="font-size:20px;font-weight:800"><a href="mailto:toti13@gmail.com">toti13@gmail.com</a></p>
    <p>Tegucigalpa, Honduras. Trabajo en todo el país y a distancia.</p>
@@ -346,9 +357,50 @@ footer{background:#1c1919;color:#fff}
    <input type="hidden" name="form-name" value="contacto">
    <p class="hp"><label>No llenar: <input name="bot-field"></label></p>
    <div><label for="n">Nombre</label><input id="n" name="nombre" required autocomplete="name"></div>
-   <div><label for="ce">Tu correo</label><input id="ce" type="email" name="email" required autocomplete="email"></div>
-   <div><label for="t">Tipo de proyecto</label><select id="t" name="tipo"><option>Comercial</option><option>Video institucional</option><option>Documental</option><option>Podcast o sonido</option><option>Estrategia y consultoría</option><option>Colaboración</option><option>Fondos, festivales o prensa</option><option>Otro</option></select></div>
-   <div><label for="m">Contame en dos líneas</label><textarea id="m" name="mensaje" required></textarea></div>
+   <div class="two"><div><label for="ce">Tu correo</label><input id="ce" type="email" name="email" required autocomplete="email"></div>
+   <div><label for="tel">WhatsApp (opcional)</label><input id="tel" type="tel" name="whatsapp" autocomplete="tel"></div></div>
+   <fieldset class="chips"><legend>¿Qué necesitás?</legend>
+    <label><input type="radio" name="necesito" value="Cotizar una producción" checked> Cotizar una producción</label>
+    <label><input type="radio" name="necesito" value="Solo edición"> Solo edición</label>
+    <label><input type="radio" name="necesito" value="Otra consulta"> Otra consulta o colaboración</label>
+   </fieldset>
+   <div id="brief">
+    <p class="note">Con estas respuestas te mando una cotización más exacta. Si no sabés alguna, dejala en "No sé".</p>
+    <div class="two">
+     <div><label for="bt">Tipo de video</label><select id="bt" name="tipo"><option>Comercial</option><option>Video institucional</option><option>Entrevista o testimonio</option><option>Documental</option><option>Evento</option><option>Video musical</option><option>Redes sociales (reels)</option><option>Podcast</option><option>Campaña política</option><option>Otro</option></select></div>
+     <div><label for="bu">¿Dónde se graba?</label><select id="bu" name="ubicacion"><option>Tegucigalpa</option><option>Fuera de Tegucigalpa</option><option>No sé todavía</option></select></div>
+    </div>
+    <div class="two">
+     <div><label for="bd">Días de grabación</label><select id="bd" name="dias"><option value="0.5">Medio día</option><option value="1" selected>1 día</option><option value="2">2 días</option><option value="3">3 días</option><option value="4">4 días o más</option><option value="?">No sé</option></select></div>
+     <div><label for="bc">¿Cuántas cámaras?</label><select id="bc" name="camaras"><option value="1">1 cámara</option><option value="2">2 cámaras (entrevistador y entrevistado)</option><option value="3">3 o más</option><option value="?" selected>No sé, recomendame</option></select></div>
+    </div>
+    <fieldset class="chips"><legend>Lugar</legend>
+     <label><input type="radio" name="lugar" value="Interiores" checked> Interiores</label>
+     <label><input type="radio" name="lugar" value="Exteriores"> Exteriores</label>
+     <label><input type="radio" name="lugar" value="Ambos"> Ambos</label>
+    </fieldset>
+    <div class="two">
+     <div><label for="be">¿Hay entrevistas? ¿Cuántas personas hablan?</label><select id="be" name="entrevistas"><option>No</option><option>Sí, 1 persona</option><option>Sí, 2 a 3 personas</option><option>Sí, más de 3</option></select></div>
+     <div><label for="bl">Duración del video final</label><select id="bl" name="duracion"><option value="1">Hasta 1 minuto</option><option value="3">1 a 3 minutos</option><option value="10">3 a 10 minutos</option><option value="20">Más de 10 minutos</option></select></div>
+    </div>
+    <fieldset class="chips"><legend>¿Qué se necesita? (marcá todo lo que aplique)</legend>
+     <label><input type="checkbox" name="extras" value="Sonido profesional (micrófonos)"> Sonido profesional</label>
+     <label><input type="checkbox" name="extras" value="Iluminación especial"> Iluminación especial</label>
+     <label><input type="checkbox" name="extras" value="Dron"> Dron</label>
+     <label><input type="checkbox" name="extras" value="GoPro / cámara de acción"> GoPro o cámara de acción</label>
+     <label><input type="checkbox" name="extras" value="Textos y gráficos animados"> Textos y gráficos animados</label>
+     <label><input type="checkbox" name="extras" value="Efectos especiales en edición"> Efectos especiales</label>
+     <label><input type="checkbox" name="extras" value="Corrección de color"> Corrección de color</label>
+     <label><input type="checkbox" name="extras" value="Locución"> Locución</label>
+     <label><input type="checkbox" name="extras" value="Versiones verticales para redes"> Versiones verticales para redes</label>
+     <label><input type="checkbox" name="extras" value="Subtítulos"> Subtítulos</label>
+    </fieldset>
+    <div class="two">
+     <div><label for="bf">Fecha de grabación o entrega</label><input id="bf" name="fecha" placeholder="Ej.: finales de enero"></div>
+     <div><label for="bp">Presupuesto aproximado (opcional)</label><input id="bp" name="presupuesto" placeholder="Ej.: L 15,000"></div>
+    </div>
+   </div>
+   <div><label for="m">Contame del proyecto</label><textarea id="m" name="mensaje" required placeholder="Qué querés lograr, para quién es y dónde se va a publicar."></textarea></div>
    <button type="submit">Enviar</button>
    <p class="msg" aria-live="polite"></p>
   </form>
@@ -441,6 +493,14 @@ footer{background:#1c1919;color:#fff}
  document.getElementById('sp').innerHTML = ['Gasolineras Puma', 'Bar La Esquina'].map(c => `<span>${c}</span>`).join('');
  document.getElementById('cl').innerHTML = ['Canal 9 (VTV)', 'Telecentro', 'Motagua TV', 'La Hora del Té', 'UNICEF', 'UNFPA', 'Coca-Cola', 'Pepsi', 'Yummies (Zambos)', 'Loto', 'AARP (EE. UU.)', 'Teknologi Group (EE. UU.)', 'XIMER (EE. UU.)', 'Instituciones Educativas Vida Abundante', 'Hogar Diamante', 'CENET', 'DICOSA'].map(c => `<span>${c}</span>`).join('');
 
+ const brief = document.getElementById('brief');
+ function syncBrief() {
+  const need = document.querySelector('input[name=necesito]:checked').value;
+  brief.hidden = need === 'Otra consulta';
+  brief.querySelectorAll('#bu,#bd,#bc,#be,fieldset.chips:nth-of-type(1)').forEach(el => el.closest('div,fieldset').hidden = need === 'Solo edición');
+ }
+ document.querySelectorAll('input[name=necesito]').forEach(r => r.addEventListener('change', syncBrief)); syncBrief();
+
  document.querySelectorAll('form.nf').forEach(form => form.addEventListener('submit', async e => {
   e.preventDefault();
   const msg = form.querySelector('.msg'), btn = form.querySelector('button');
@@ -449,12 +509,24 @@ footer{background:#1c1919;color:#fff}
    const fd = new FormData(form);
    if (fd.get('bot-field')) throw new Error('bot');
    fd.delete('bot-field'); fd.delete('form-name');
-   fd.append('_subject', form.name === 'suscripcion' ? 'Nueva suscripción · totizinikarts.com' : 'Nuevo contacto · totizinikarts.com');
+   if (form.name === 'contacto') {
+    const need = fd.get('necesito');
+    const keys = ['tipo','ubicacion','dias','camaras','lugar','entrevistas','duracion','fecha','presupuesto'];
+    if (need === 'Otra consulta') keys.forEach(k => fd.delete(k));
+    if (need === 'Solo edición') ['ubicacion','dias','camaras','lugar','entrevistas'].forEach(k => fd.delete(k));
+    if (need !== 'Otra consulta') {
+     const ex = fd.getAll('extras'); fd.delete('extras'); fd.append('extras', ex.join(', ') || 'Ninguno');
+     const q = new URLSearchParams(); q.set('n', fd.get('nombre') || ''); q.set('need', need);
+     keys.forEach(k => fd.has(k) && q.set(k, fd.get(k))); q.set('extras', ex.join('|'));
+     fd.append('cotizador', 'https://totizinikarts.com/cotizador/?' + q.toString());
+    } else fd.delete('extras');
+   }
+   fd.append('_subject', form.name === 'suscripcion' ? 'Nueva suscripción · totizinikarts.com' : (fd.get('necesito') === 'Otra consulta' ? 'Nuevo contacto · totizinikarts.com' : 'Nuevo briefing de cotización · totizinikarts.com'));
    fd.append('_template', 'table'); fd.append('_captcha', 'false');
    const r = await fetch('https://formsubmit.co/ajax/toti13@gmail.com', {method: 'POST', headers: {'Accept': 'application/json'}, body: fd});
    const j = await r.json().catch(() => ({}));
    if (!r.ok || String(j.success) === 'false') throw new Error(r.status);
-   form.reset();
+   form.reset(); syncBrief();
    msg.textContent = form.name === 'suscripcion' ? '¡Listo! Ya estás en la lista.' : '¡Gracias! Te respondo pronto.';
   } catch (_) {
    msg.innerHTML = 'No se pudo enviar. Escribime a <a href="mailto:toti13@gmail.com">toti13@gmail.com</a>.';
